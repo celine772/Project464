@@ -1,4 +1,5 @@
 //app.js contorls the map and the user interface of the website. It handles loading and displaying point data, managing favorite locations, and providing search functionality.
+//This section sets up the main functions of the map and creates the variables used in the search and favorite feature
 const map = new maplibregl.Map({
     container: 'map',
     style: 'https://tiles.openfreemap.org/styles/positron',
@@ -22,7 +23,7 @@ const loadErrors = [];
 let suggestionTimer;
 let suggestionRequest = 0;
 let searchMarker = null;
-
+//The function of the "favorites" feature, allowing users to add and remove locations 
 function renderFavorites() {
     const favorites = memory.getFavorites();
     favoritesList.replaceChildren();
@@ -59,7 +60,7 @@ function renderFavorites() {
 }
 
 renderFavorites();
-
+//Controls the map layers button which controls the toggling of layers
 layersToggle.addEventListener('click', function () {
     const expanded = layersToggle.getAttribute('aria-expanded') === 'true';
     layersToggle.setAttribute('aria-expanded', String(!expanded));
@@ -77,6 +78,7 @@ layersPanel.addEventListener('change', function (event) {
     refreshPointMarkers();
 });
 
+//Handles the search button functions and also ensures that searches are within Montreal. If they are not the page will send a message that the location is not found.
 searchForm.addEventListener('submit', function (event) {
     event.preventDefault();
     searchLocation(searchInput.value.trim());
@@ -177,6 +179,7 @@ function selectSearchResult(feature, label) {
     searchStatus.textContent = 'Map moved to ' + label + '.';
 }
 
+//This section handles the autocomplete function in the search bar 
 searchInput.addEventListener('input', function () {
     const query = searchInput.value.trim();
     clearTimeout(suggestionTimer);
@@ -234,7 +237,7 @@ suggestions.addEventListener('keydown', function (event) {
         searchInput.focus();
     }
 });
-
+//Finds the location when a user enters it in the search bar, and moves to that location on the map.
 function searchLocation(query) {
     if (!query) {
         searchStatus.textContent = 'Enter an address or place to search.';
@@ -261,7 +264,7 @@ function searchLocation(query) {
             searchStatus.textContent = 'Address or place could not be found in Montréal.';
         });
 }
-
+//Displays error messages if data cannot load 
 function showLoadError(message) {
     loadErrors.push(message);
     status.textContent = loadErrors.join(' · ');
@@ -314,7 +317,7 @@ function translateWifiType(type) {
     const key = type.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     return translations[key] || type;
 }
-
+//This section is what groups clsuters together, displays markers, and creates the popups.
 const pointCollections = [];
 let renderedMarkers = [];
 const clusterDistance = 40;
@@ -437,7 +440,7 @@ function refreshPointMarkers() {
         });
     });
 }
-
+//Refreshes the markers on the map if the user moves the map.
 map.on('load', refreshPointMarkers);
 map.on('moveend', refreshPointMarkers);
 
@@ -447,7 +450,7 @@ function loadGeoJSON(path) {
         return response.json();
     });
 }
-
+//This is the function that takes csv files and converts them into javascript 
 function parseCSV(text) {
     const rows = [];
     let row = [];
@@ -525,7 +528,7 @@ function loadFountains() {
         return { type: 'FeatureCollection', features: features };
     });
 }
-
+//This section loads all 3 data layers and creates their popups, and adds their locations to the map.
 function loadPointData() {
     loadGeoJSON('../Data/internet.geojson')
         .then(function (data) {
