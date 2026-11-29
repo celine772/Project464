@@ -16,6 +16,7 @@ body {
     background-color: #91c2f3
 }
 
+/*This section arranges the page format for the home page*/
 .page {
     display: grid;
     grid-template-columns: minmax(280px, 1fr) 2fr;
@@ -26,6 +27,7 @@ body {
     padding: 16px;
 }
 
+/*This section controls the apperance and font of the headers for the home page*/
 h1,
 h2 {
     color: var(--accent);
@@ -51,6 +53,7 @@ h2 {
     font-size: 15px;
 }
 
+/*This section controls the styling of the search bar, search queries, and favorite symbol in the search suggestions*/
 #location-search {
     position: relative;
 }
@@ -126,6 +129,7 @@ h2 {
     background: #ffffff;
 }
 
+/*This sections controls the "remember" feature of the site which is the "favorite location" feature.*/
 .favorites {
     margin: 14px 0 20px;
     padding: 14px;
@@ -203,6 +207,7 @@ h2 {
     outline-offset: 2px;
 }
 
+/*Controls the styling of the map itself such as height and border*/
 a {
     color: var(--accent);
 }
@@ -217,6 +222,7 @@ a {
     overflow: hidden;
 }
 
+/*This section controls the styling of the map marekrs*/
 .map-point-single,
 .map-point-cluster {
     display: grid;
@@ -259,12 +265,13 @@ a {
     outline-offset: 2px;
 }
 
+/*This section adjusts the site layout if it is being accessed from a phone*/
 @media (max-width: 800px) {
     .page {
         grid-template-columns: 1fr;
     }
 
-    /* one column on a phone: story, then map */
+
     #map {
         height: 70vh;
         position: static;

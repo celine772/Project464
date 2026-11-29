@@ -104,6 +104,7 @@ function closeSuggestions() {
     suggestions.hidden = true;
 }
 
+//This functions gives suggestions for places as the user is typing in the search bar. Also moves the map to the location if the user presses on the suggestion. Also adds a star button for the user to save the location as a favorite. 
 function showSuggestions(features) {
     suggestions.replaceChildren();
     features.forEach(function (feature) {
@@ -337,7 +338,7 @@ function findRoot(parents, index) {
     }
     return parents[index];
 }
-
+//This function keeps the displayed markers and clusters up to date after a search of after the map is zoomed in or out. It removes previous point markers and groups nearby locations into clustes.
 function refreshPointMarkers() {
     renderedMarkers.forEach(function (marker) { marker.remove(); });
     renderedMarkers = [];
