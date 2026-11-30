@@ -10,7 +10,7 @@ const MEMORY = {
 function addMemory(map) {
     let favorites = [];
     const markers = new Map();
-
+    /*Loads the saved favorites onto the browser everytime the map is opened*/
     try {
         const saved = JSON.parse(localStorage.getItem(MEMORY.storageKey) || "[]");
         if (Array.isArray(saved)) {
@@ -27,7 +27,7 @@ function addMemory(map) {
     function renderMarkers() {
         markers.forEach(function (marker) { marker.remove(); });
         markers.clear();
-
+        /*Creates the popup button for each favorite location saved in the browser*/
         favorites.forEach(function (favorite) {
             const element = document.createElement("button");
             element.type = "button";
@@ -46,6 +46,7 @@ function addMemory(map) {
         });
     }
 
+    /*saves any updated favorites and refreshes the markers*/
     function save(nextFavorites) {
         try {
             localStorage.setItem(MEMORY.storageKey, JSON.stringify(nextFavorites));
@@ -58,7 +59,7 @@ function addMemory(map) {
     }
 
     renderMarkers();
-
+    /*Prevents duplicate locations*/
     return {
         getFavorites: function () { return favorites.map(function (favorite) { return { ...favorite }; }); },
         addFavorite: function (coordinates, label) {
@@ -80,6 +81,7 @@ function addMemory(map) {
             };
             return save([favorite].concat(favorites)) ? { ok: true } : { ok: false, reason: "storage" };
         },
+        /*removes favorites if the user choses to, and updates the favorites*/
         removeFavorite: function (id) {
             const nextFavorites = favorites.filter(function (favorite) { return favorite.id !== id; });
             return save(nextFavorites);
