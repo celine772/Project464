@@ -2,6 +2,7 @@
 section on how to use the map.-->
 <!doctype html>
 <html lang="en">
+<!--This section sets up the metadata, cooridnate system, and links to maplibre-->
 
 <head>
     <meta charset="utf-8">
@@ -10,6 +11,7 @@ section on how to use the map.-->
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
     <link rel="stylesheet" href="style.css">
 </head>
+<!--Creates the navigation bar which allows users to move between pages-->
 
 <body>
     <nav class="site-navigation" aria-label="Main navigation">
@@ -17,6 +19,7 @@ section on how to use the map.-->
         <a href="about.html">About</a>
         <a href="data-and-sources.html">Data and Sources</a>
     </nav>
+    <!--his creates the "Home page" which includes an introductory text to the site and the map-->
     <main class="map-page">
         <header class="intro">
             <p class="eyebrow">A MONTRÉAL CITY GUIDE</p>
@@ -24,9 +27,9 @@ section on how to use the map.-->
             <p class="lede">Visiting Montreal for the first time? Let this map be your guide to exploring the city with
                 ease. Find free WI-FI spots to stay connected, public drinking fountains to keep hydrated, and explore
                 the best attractions that the city has to offer!
-                .</p>
+            </p>
         </header>
-
+        <!--This section creates the search function, and autocomplete feature-->
         <form id="location-search">
             <label for="location-query">Find an address or place</label>
             <input id="location-query" type="search" required autocomplete="off">
@@ -36,7 +39,7 @@ section on how to use the map.-->
         </form>
         <p id="search-status" role="status" aria-live="polite"></p>
         <p id="status" class="data-status" role="status" aria-live="polite"></p>
-
+        <!--This section creates the interactive map, and the dropdown menu which allows users to toggle layers-->
         <div class="map-frame">
             <div id="map" aria-label="Interactive map of Montréal Wi-Fi, fountains, and tourist attractions"></div>
             <div class="map-layers-control">
@@ -71,14 +74,14 @@ section on how to use the map.-->
                 </section>
             </div>
         </div>
-
+        <!--Creates the "favorites" section where users can save their favorite locations -->
         <section class="favorites" aria-labelledby="favorites-heading">
             <h2 id="favorites-heading">Favorite locations</h2>
             <p id="favorites-status" role="status" aria-live="polite">Use a star beside a search suggestion to save it.
             </p>
             <ul id="favorites-list" class="favorites-list"></ul>
         </section>
-
+        <!--This is the text that shows up below the map. It is the "How to use the map" section which helps users naviagte the map-->
         <div class="map-information">
             <section class="info-section" aria-labelledby="howto-heading">
                 <h2 id="howto-heading">How to use the map</h2>

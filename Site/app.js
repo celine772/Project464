@@ -566,6 +566,13 @@ function loadPointData() {
                 })
                 .then(function (text) {
                     const addressesById = new Map();
+                    const customAddressesById = {
+                        'custom-attraction-1': '1196 Voie Camillien-Houde, Montréal, QC H3G 1A1',
+                        'custom-attraction-2': '110 R. Notre Dame O, Montréal, QC H2Y 1T1',
+                        'custom-attraction-3': '3800 Ch. Queen Mary, Montréal, QC H3V 1H6',
+                        'custom-attraction-4': '7070 Av. Henri-Julien, Montréal, QC H2S 3A3',
+                        'custom-attraction-5': '1085 Rue de la Cathédrale, Montréal, QC H3B 2V3'
+                    };
                     const englishNamesById = {
                         '207': 'Anjou Metropolitan Golf Course',
                         '1103': 'Montréal Biodôme',
@@ -601,7 +608,7 @@ function loadPointData() {
                     data.features.forEach(function (feature) {
                         const id = String(feature.properties.id);
                         feature.properties.englishName = englishNamesById[id] || feature.properties.name;
-                        feature.properties.address = addressesById.get(id) || '';
+                        feature.properties.address = customAddressesById[id] || addressesById.get(id) || '';
                     });
 
                     addClusteredPointLayer('landmarks', data, '#dc2626', '../Images/pin.svg', function (properties) {
