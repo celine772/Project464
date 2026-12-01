@@ -106,6 +106,14 @@ function closeSuggestions() {
     suggestions.hidden = true;
 }
 
+document.addEventListener('click', function (event) {
+    if (!searchForm.contains(event.target)) {
+        clearTimeout(suggestionTimer);
+        suggestionRequest += 1;
+        closeSuggestions();
+    }
+});
+
 //This functions gives suggestions for places as the user is typing in the search bar. Also moves the map to the location if the user presses on the suggestion. Also adds a star button for the user to save the location as a favorite. 
 function showSuggestions(features) {
     suggestions.replaceChildren();
