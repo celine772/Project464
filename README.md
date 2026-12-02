@@ -1,5 +1,5 @@
 # Explore Montreal
-An interactive map to help tourists find essentials in the city.
+An interactive map to help tourists find resources and services in Montreal and make their stay in the city less overwhelming.
 
 ## About the project
 
